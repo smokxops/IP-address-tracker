@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IP Tracker - Geolocation Lookup Tool</title>
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="container">
+      <header>
+        <h1>IP TRACKER</h1>
+        <p class="subtitle">Geolocation Intelligence</p>
+      </header>
+
+      <section class="search-section">
+        <div class="input-group">
+          <input
+            type="text"
+            id="ipInput"
+            placeholder="Enter IP address (e.g., 8.8.8.8)"
+            aria-label="IP address input"
+            autocomplete="off"
+          />
+          <button type="button" id="trackBtn">
+            <span>TRACK</span>
+          </button>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" class="quick-btn" id="myIpBtn">
+            📍 Track My IP
+          </button>
+          <button type="button" class="quick-btn" data-ip="8.8.8.8">
+            💡 Example: Google DNS
+          </button>
+          <button type="button" class="quick-btn" data-ip="1.1.1.1">
+            💡 Example: Cloudflare
+          </button>
+        </div>
+      </section>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Tracking IP address...</p>
+      </div>
+
+      <div id="error" class="error hidden"></div>
+
+      <section id="results" class="hidden">
+        <div class="results-grid">
+          <div class="info-card">
+            <div class="info-label">IP Address</div>
+            <div class="info-value" id="ip">-</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Location</div>
+            <div class="info-value" id="location">-</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Country</div>
+            <div class="info-value" id="country">-</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Region</div>
+            <div class="info-value" id="region">-</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Timezone</div>
+            <div class="info-value" id="timezone">-</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">ISP</div>
+            <div class="info-value" id="isp">-</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Coordinates</div>
+            <div class="info-value" id="coordinates">-</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Postal Code</div>
+            <div class="info-value" id="postal">-</div>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <div id="map"></div>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          © <span id="year"></span> IP Tracker | Powered by IP-API.com | Built
+          with ❤️ by Charles Azuh
+        </p>
+      </footer>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- App Logic -->
+    <script src="tracker.js"></script>
+  </body>
+</html>
