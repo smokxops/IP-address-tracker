@@ -1,10 +1,9 @@
-/ IP Tracker
-/ Geolocation Lookup Tool
+IP Tracker - Geolocation Lookup Tool
 
 A modern and interactive IP Address Tracker that allows users to fetch
 detailed geolocation information for any public IP address and visualize its location on an interactive map.
 
-/ Live Features
+Live Features
 
 - Track any public IP address
 - Instantly fetch location details
@@ -13,7 +12,7 @@ detailed geolocation information for any public IP address and visualize its loc
 - Example IP buttons for quick testing
 - Clean, futuristic UI design
 
-/ Technologies Used
+Technologies Used
 
 - HTML5
 - CSS3
@@ -22,7 +21,7 @@ detailed geolocation information for any public IP address and visualize its loc
 - IP-API.com (for IP geolocation data)
 - Google Fonts (JetBrains Mono & Orbitron)
 
-/ Data Displayed
+Data Displayed
 
 - IP Address
 - City & Location
@@ -33,3 +32,4 @@ detailed geolocation information for any public IP address and visualize its loc
 - Latitude & Longitude
 - Postal Code
 - Map visualization
+
