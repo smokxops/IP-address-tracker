@@ -1,33 +1,26 @@
 let map;
 let marker;
 
-// ==============================
 // DOM ELEMENTS
-// ==============================
+
 const ipInput = document.getElementById("ipInput");
 const trackBtn = document.getElementById("trackBtn");
 const myIpBtn = document.getElementById("myIpBtn");
 const exampleBtns = document.querySelectorAll("[data-ip]");
 const yearEl = document.getElementById("year");
 
-// ==============================
 // EVENT LISTENERS
-// ==============================
 
-// Track button click
 trackBtn.addEventListener("click", trackIP);
 
-// Enter key support
 ipInput.addEventListener("keypress", (e) => {
   if (e.key === "Enter") {
     trackIP();
   }
 });
 
-// Track my IP
 myIpBtn.addEventListener("click", trackMyIP);
 
-// Example IP buttons
 exampleBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
     ipInput.value = btn.dataset.ip;
@@ -35,24 +28,21 @@ exampleBtns.forEach((btn) => {
   });
 });
 
-// Footer year
 yearEl.textContent = new Date().getFullYear();
 
-// ==============================
 // CORE FUNCTIONS
-// ==============================
 
 async function trackMyIP() {
   showLoading();
   hideError();
 
   try {
-    const response = await fetch("https://api.ipify.org?format=json");
-    const data = await response.json();
+    const res = await fetch("https://api.ipify.org?format=json");
+    const data = await res.json();
     ipInput.value = data.ip;
     await trackIP();
   } catch {
-    showError("Failed to get your IP address. Please try again.");
+    showError("Unable to detect your IP address.");
     hideLoading();
   }
 }
@@ -65,27 +55,16 @@ async function trackIP() {
     return;
   }
 
-  // Basic IPv4 validation
-  const ipPattern = /^(\d{1,3}\.){3}\d{1,3}$/;
-  if (!ipPattern.test(ip)) {
-    showError("Please enter a valid IP address (e.g., 8.8.8.8)");
-    return;
-  }
-
   showLoading();
   hideError();
   hideResults();
 
   try {
-    const response = await fetch(
-      `https://ip-api.com/json/${ip}?fields=status,message,country,countryCode,regionName,city,zip,lat,lon,timezone,isp,query`
-    );
-
+    const response = await fetch(`https://ipapi.co/${ip}/json/`);
     const data = await response.json();
 
-    if (data.status === "fail") {
-      showError(data.message || "IP lookup failed");
-      hideLoading();
+    if (data.error) {
+      showError(data.reason || "Invalid IP address");
       return;
     }
 
@@ -97,23 +76,27 @@ async function trackIP() {
   }
 }
 
-// ==============================
 // UI FUNCTIONS
-// ==============================
 
 function displayResults(data) {
-  document.getElementById("ip").textContent = data.query;
+  document.getElementById("ip").textContent = data.ip;
   document.getElementById("location").textContent = data.city || "Unknown";
   document.getElementById("country").textContent =
-    `${data.country} ${getCountryFlag(data.countryCode)}`;
-  document.getElementById("region").textContent = data.regionName || "Unknown";
+    `${data.country_name} ${getCountryFlag(data.country_code)}`;
+  document.getElementById("region").textContent = data.region || "Unknown";
   document.getElementById("timezone").textContent = data.timezone || "Unknown";
-  document.getElementById("isp").textContent = data.isp || "Unknown";
+  document.getElementById("isp").textContent = data.org || "Unknown";
   document.getElementById("coordinates").textContent =
-    `${data.lat}, ${data.lon}`;
-  document.getElementById("postal").textContent = data.zip || "N/A";
+    `${data.latitude}, ${data.longitude}`;
+  document.getElementById("postal").textContent = data.postal || "N/A";
 
-  initMap(data.lat, data.lon, data.city, data.country, data.query);
+  initMap(
+    data.latitude,
+    data.longitude,
+    data.city,
+    data.country_name,
+    data.ip
+  );
 
   showResults();
 }
@@ -141,9 +124,7 @@ function initMap(lat, lon, city, country, ip) {
     .openPopup();
 }
 
-// ==============================
 // HELPERS
-// ==============================
 
 function getCountryFlag(code) {
   if (!code) return "";
